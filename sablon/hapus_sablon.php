@@ -10,6 +10,6 @@
         header("Location: sablon.php");
         exit();
     } else {
-        echo "Error deleting record: " . mysqli_error($koneksi);
+        echo "Gagal menghapus opsi sablon: " . mysqli_error($koneksi);
     }
 ?>

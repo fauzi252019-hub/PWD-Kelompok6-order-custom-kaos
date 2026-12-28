@@ -10,7 +10,7 @@
         header("Location: bahan.php");
         exit();
     } else {
-        echo "Error deleting record: " . mysqli_error($koneksi);
+        echo "Gagal menghapus bahan: " . mysqli_error($koneksi);
     }
 ?>
 
