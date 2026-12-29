@@ -1,151 +1,376 @@
-/* ===== Dasar ===== */
-* { box-sizing: border-box; }
+/* ============================================
+   ProjectPWD Order Custom Kaos - Calm Dusty Blue Theme
+   File: asset/style.css
+   ============================================ */
+
+:root {
+  --primary: #6b8e9b;
+  --primary-dark: #52727e;
+  --primary-soft: #e3ecef;
+  --bg-body: #f4f7f8;
+  --bg-card: #ffffff;
+  --border: #d5e0e5;
+  --text-main: #2e3a40;
+  --text-muted: #667880;
+
+  /* Warna Aksi yang Kalem (Muted) */
+  --success: #7d9d8c;
+  --success-dark: #638171;
+  --warning: #c9a97e;
+  --warning-dark: #b08f62;
+  --danger: #c07a7a;
+  --danger-dark: #a66262;
+
+  --radius: 8px;
+  --shadow: 0 4px 14px rgba(46, 58, 64, 0.06);
+}
+
+/* Reset Dasar */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
 body {
-    margin: 0;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #f4f6f9;
-    color: #333;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding-bottom: 40px;
 }
-a { color: #1e63c4; }
-h1 { margin-top: 0; font-size: 26px; }
-h2 { font-size: 20px; margin-top: 30px; }
 
-/* ===== Navbar ===== */
+/* Link Umum */
+a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--primary);
+}
+
+/* Navbar / Header Navigasi */
+header,
+nav,
 .navbar {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    background: #1f2937;
-    color: #fff;
-    padding: 0 24px;
-    flex-wrap: wrap;
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(46, 58, 64, 0.08);
 }
-.navbar .brand { font-weight: bold; font-size: 18px; padding: 14px 0; }
-.navbar ul { list-style: none; display: flex; margin: 0; padding: 0; flex: 1; }
-.navbar li a {
-    display: block;
-    color: #d1d5db;
-    text-decoration: none;
-    padding: 16px 14px;
-}
-.navbar li a:hover, .navbar li a.aktif { background: #374151; color: #fff; }
-.navbar .user { font-size: 14px; }
-.navbar .user a { color: #fca5a5; }
 
-/* ===== Layout ===== */
-.container {
-    max-width: 1100px;
-    margin: 24px auto;
-    background: #fff;
-    padding: 24px 28px;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0,0,0,.08);
+nav a,
+.navbar a {
+  color: #f0f5f7;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
 }
-.footer { text-align: center; color: #888; font-size: 13px; padding: 16px; }
-.aksi-atas { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
 
-/* ===== Tombol ===== */
+nav a:hover,
+nav a.active,
+.navbar a:hover,
+.navbar a.active {
+  background-color: var(--primary-dark);
+  color: #ffffff;
+}
+
+/* Container / Card Utama */
+.container,
+.wrapper,
+main {
+  max-width: 1080px;
+  margin: 28px auto;
+  padding: 24px 28px;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Judul Halaman */
+h1,
+h2,
+h3 {
+  color: var(--text-main);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 1.65rem;
+  border-bottom: 2px solid var(--primary-soft);
+  padding-bottom: 10px;
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+p {
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+/* ============================================
+   Tombol (Button & Link Aksi)
+   ============================================ */
+button,
+input[type="submit"],
+input[type="reset"],
 .btn {
-    display: inline-block;
-    padding: 8px 14px;
-    border: none;
-    border-radius: 5px;
-    background: #6b7280;
-    color: #fff;
-    text-decoration: none;
-    font-size: 14px;
-    cursor: pointer;
+  display: inline-block;
+  padding: 9px 16px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  background-color: var(--primary);
+  color: #ffffff;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
-.btn:hover { opacity: .88; }
-.btn-primary { background: #2563eb; }
-.btn-success { background: #16a34a; }
-.btn-warning { background: #d97706; }
-.btn-danger  { background: #dc2626; }
-.btn-kecil   { padding: 5px 10px; font-size: 13px; }
-.btn-block   { width: 100%; margin-top: 16px; padding: 10px; }
-form.inline  { display: inline; }
 
-/* ===== Tabel ===== */
-.tabel { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tabel th, .tabel td { border: 1px solid #e5e7eb; padding: 9px 10px; text-align: left; vertical-align: middle; }
-.tabel th { background: #f3f4f6; }
-.tabel tbody tr:hover { background: #f9fafb; }
-.tabel .kanan { text-align: right; }
-.tabel .kosong { text-align: center; color: #888; padding: 20px; }
-.tabel tfoot td { font-weight: bold; background: #f9fafb; }
-
-/* ===== Form ===== */
-.form label { display: block; font-weight: 600; margin: 12px 0 4px; }
-.form input[type=text], .form input[type=number], .form input[type=email],
-.form input[type=date], .form select, .form textarea,
-.tabel input, .tabel select {
-    width: 100%;
-    padding: 8px;
-    border: 1px solid #cbd5e1;
-    border-radius: 5px;
-    font-size: 14px;
-    font-family: inherit;
+button:hover,
+input[type="submit"]:hover,
+.btn:hover {
+  background-color: var(--primary-dark);
+  color: #ffffff;
 }
-.form .baris { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 18px; }
-.form .tombol { margin-top: 20px; display: flex; gap: 8px; }
-.wajib { color: #dc2626; }
-.error-input { border-color: #dc2626 !important; background: #fef2f2; }
 
-/* ===== Alert ===== */
-.alert { padding: 10px 14px; border-radius: 5px; margin-bottom: 16px; }
-.alert-sukses { background: #dcfce7; border-left: 5px solid #16a34a; }
-.alert-gagal  { background: #fee2e2; border-left: 5px solid #dc2626; }
-
-/* ===== Status order ===== */
-.status { padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: 600; }
-.status-pending  { background: #fef3c7; color: #92400e; }
-.status-diproses { background: #dbeafe; color: #1e40af; }
-.status-selesai  { background: #dcfce7; color: #166534; }
-.status-batal    { background: #fee2e2; color: #991b1b; }
-
-/* ===== Dashboard ===== */
-.kartu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin: 18px 0; }
-.kartu {
-    background: #2563eb;
-    color: #fff;
-    border-radius: 8px;
-    padding: 18px;
-    text-decoration: none;
+button:active,
+.btn:active {
+  transform: scale(0.98);
 }
-.kartu span { display: block; font-size: 28px; font-weight: bold; }
-.kartu:nth-child(2) { background: #16a34a; }
-.kartu:nth-child(3) { background: #d97706; }
-.kartu:nth-child(4) { background: #7c3aed; }
-.kartu-lebar { background: #0f766e; }
 
-/* ===== Detail order ===== */
-.info-order { display: grid; grid-template-columns: 160px 1fr; gap: 6px 12px; margin-bottom: 20px; }
-.info-order dt { font-weight: 600; }
-.info-order dd { margin: 0; }
-.total-besar { font-size: 22px; font-weight: bold; color: #16a34a; text-align: right; margin-top: 12px; }
-
-/* ===== Login ===== */
-.halaman-login {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: linear-gradient(135deg, #1f2937, #2563eb);
+/* Variasi Tombol */
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
 }
-.kotak-login {
-    background: #fff;
-    width: 340px;
-    padding: 30px;
-    border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.25);
+.btn-primary:hover {
+  background-color: var(--primary-dark);
 }
-.kotak-login h1 { text-align: center; margin-bottom: 4px; }
-.kotak-login .sub { text-align: center; color: #666; margin-top: 0; }
-.kotak-login label { display: block; font-weight: 600; margin: 12px 0 4px; }
-.kotak-login input { width: 100%; padding: 9px; border: 1px solid #cbd5e1; border-radius: 5px; }
 
-/* ===== Cetak ===== */
-@media print {
-    .navbar, .footer, .no-print { display: none !important; }
-    .container { box-shadow: none; margin: 0; }
+.btn-tambah,
+.btn-success {
+  background-color: var(--success);
+  color: #ffffff;
+}
+.btn-tambah:hover,
+.btn-success:hover {
+  background-color: var(--success-dark);
+}
+
+.btn-edit,
+.btn-warning {
+  background-color: var(--warning);
+  color: #ffffff;
+}
+.btn-edit:hover,
+.btn-warning:hover {
+  background-color: var(--warning-dark);
+}
+
+.btn-hapus,
+.btn-danger {
+  background-color: var(--danger);
+  color: #ffffff;
+}
+.btn-hapus:hover,
+.btn-danger:hover {
+  background-color: var(--danger-dark);
+}
+
+.btn-secondary,
+input[type="reset"] {
+  background-color: var(--primary-soft);
+  color: var(--text-main);
+}
+.btn-secondary:hover,
+input[type="reset"]:hover {
+  background-color: var(--border);
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 0.82rem;
+}
+
+/* ============================================
+   Tabel Data (bahan.php, order.php, sablon.php)
+   ============================================ */
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  background-color: var(--bg-card);
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+table thead,
+table tr:first-child th {
+  background-color: var(--primary);
+  color: #ffffff;
+  text-align: left;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+table th,
+table td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.92rem;
+}
+
+table tbody tr:nth-child(even) {
+  background-color: #f9fbfc;
+}
+
+table tbody tr:hover {
+  background-color: var(--primary-soft);
+}
+
+/* ============================================
+   Form (tambah_*, edit_*)
+   ============================================ */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 560px;
+  margin-top: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  background-color: #fbfcfd;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(107, 142, 155, 0.18);
+}
+
+textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* Grup Tombol di Form */
+.form-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* ============================================
+   Badge / Status & Pesan Alert
+   ============================================ */
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  color: var(--primary-dark);
+}
+
+.alert {
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-bottom: 16px;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+}
+
+.alert-success {
+  background-color: #e9f2ed;
+  border-color: #c5dccf;
+  color: #3f614f;
+}
+
+.alert-danger {
+  background-color: #f6eaea;
+  border-color: #e4c6c6;
+  color: #7d4040;
+}
+
+.alert-info {
+  background-color: var(--primary-soft);
+  border-color: var(--border);
+  color: var(--primary-dark);
+}
+
+/* ============================================
+   Responsif Mobile
+   ============================================ */
+@media (max-width: 768px) {
+  .container,
+  .wrapper,
+  main {
+    margin: 16px 12px;
+    padding: 18px 16px;
+  }
+
+  header,
+  nav,
+  .navbar {
+    padding: 12px 16px;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  table th,
+  table td {
+    padding: 9px 10px;
+    font-size: 0.85rem;
+  }
 }

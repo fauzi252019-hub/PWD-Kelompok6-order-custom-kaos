@@ -1,71 +1,81 @@
-//ocid
 <?php
+//ocid
 require_once __DIR__ . '/../auth/koneksi.php';
 
-$query = mysqli_query($koneksi, "SELECT id_sablon, posisi_sablon, biaya_sablon FROM opsi_sablon ORDER BY id_sablon DESC");
+$query = mysqli_query($koneksi, "SELECT id_sablon, posisi_sablon, ukuran_sablon, biaya_sablon FROM opsi_sablon ORDER BY id_sablon DESC");
 
 if (!$query) {
     die("Query gagal: " . mysqli_error($koneksi));
 }
 
-//$sql = "SELECT id_sablon, posisi_sablon, harga_sablon FROM sablon ORDER BY id_sablon DESC";
-//$hasil = mysqli_query($koneksi, $sql);
-$role = $_SESSION['role'] ?? 'user';
+$role = $_SESSION['role'] ?? 'admin'; // Default role is 'admin' if not set
 $status = $_GET['status'] ?? '';
+$currentPage = basename($_SERVER['PHP_SELF']);
 ?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Opsi Sablon</title>
-    <link rel="stylesheet" href="../assets/style.css">
+    <link rel="stylesheet" href="../asset/style.css">
 </head>
 <body>
-    <nav>
+    <nav class="navbar">
         <a href="../dashboard.php">Dashboard</a>
         <a href="../pelanggan/pelanggan.php">Pelanggan</a>
         <a href="../bahan/bahan.php">Bahan</a>
-        <a href="../sablon/sablon.php">Sablon</a>
+        <a href="sablon.php" class="<?= $currentPage === 'sablon.php' ? 'active' : ''; ?>">Sablon</a>
         <a href="../order/order.php">Order</a>
         <a href="../auth/logout.php">Logout</a>
     </nav>
 
-    <h1>Data Opsi Sablon</h1>
+    <main class="container">
+        <h1>Data Opsi Sablon</h1>
 
-    <?php if ($status === 'created'): ?><p>Opsi sablon berhasil ditambahkan.</p><?php endif; ?>
-    <?php if ($status === 'updated'): ?><p>Opsi sablon berhasil diperbarui.</p><?php endif; ?>
-    <?php if ($status === 'deleted'): ?><p>Opsi sablon berhasil dihapus.</p><?php endif; ?>
+        <?php if ($status === 'created'): ?>
+            <div class="alert alert-success">Opsi sablon berhasil ditambahkan.</div>
+        <?php endif; ?>
+        <?php if ($status === 'updated'): ?>
+            <div class="alert alert-success">Opsi sablon berhasil diperbarui.</div>
+        <?php endif; ?>
+        <?php if ($status === 'deleted'): ?>
+            <div class="alert alert-success">Opsi sablon berhasil dihapus.</div>
+        <?php endif; ?>
 
-    <?php if ($role === 'admin'): ?>
-        <a href="tambah_sablon.php">+ Tambah Opsi Sablon</a>
-    <?php endif; ?>
+        <?php if ($role === 'admin'): ?>
+            <a href="tambah_sablon.php" class="btn btn-tambah">+ Tambah Opsi Sablon</a>
+        <?php endif; ?>
 
-    <table>
-        <thead>
-        <tr>
-            <th>No</th>
-            <th>Posisi Sablon</th>
-            <th>Harga Sablon</th>
-            <th>Aksi</th>
-        </tr>
-        </thead>
-        <tbody>
-        <?php $no = 1; while ($row = mysqli_fetch_assoc($query)): ?>
-        <tr>
-            <td><?= $no++; ?></td>
-            <td><?= htmlspecialchars($row['posisi_sablon']); ?></td>
-            <td>Rp <?= number_format((float)$row['biaya_sablon'], 0, ',', '.'); ?></td>
-            <td>
-            <?php if ($role === 'admin'): ?>
-                <a href="edit_sablon.php?id=<?= (int)$row['id_sablon']; ?>">Edit</a>
-                <a href="hapus_sablon.php?id=<?= (int)$row['id_sablon']; ?>" onclick="return confirm('Yakin hapus opsi sablon ini?')">Hapus</a>
-            <?php else: ?>
-                <span>Lihat saja</span>
-            <?php endif; ?>
-            </td>
-        </tr>
-        <?php endwhile; ?>
-        </tbody>
-    </table>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Posisi Sablon</th>
+                    <th>Harga Sablon</th>
+                    <th>Aksi</th>
+                </tr>
+                </thead>
+                <tbody>
+                <?php $no = 1; while ($row = mysqli_fetch_assoc($query)): ?>
+                <tr>
+                    <td><?= $no++; ?></td>
+                    <td><?= htmlspecialchars((string)$row['posisi_sablon'], ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td>Rp <?= number_format((float)$row['biaya_sablon'], 0, ',', '.'); ?></td>
+                    <td>
+                    <?php if ($role === 'admin'): ?>
+                        <a href="edit_sablon.php?id=<?= (int)$row['id_sablon']; ?>" class="btn btn-edit btn-sm">Edit</a>
+                        <a href="hapus_sablon.php?id=<?= (int)$row['id_sablon']; ?>" class="btn btn-hapus btn-sm" onclick="return confirm('Yakin hapus opsi sablon ini?')">Hapus</a>
+                    <?php else: ?>
+                        <span class="badge">Lihat saja</span>
+                    <?php endif; ?>
+                    </td>
+                </tr>
+                <?php endwhile; ?>
+                </tbody>
+            </table>
+        </div>
+    </main>
 </body>
 </html>
