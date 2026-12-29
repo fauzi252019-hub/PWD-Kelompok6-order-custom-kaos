@@ -1,5 +1,5 @@
 <?php
-require_once "../auth/koneksi.php";
+require_once __DIR__ . "/../auth/koneksi.php";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $id_pelanggan = $_POST["id_pelanggan"];

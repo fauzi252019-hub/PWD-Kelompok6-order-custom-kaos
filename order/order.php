@@ -1,6 +1,6 @@
 <?php
-include "../config/auth.php";
-require_once "../admin dan koneksi/koneksi.php";
+//include "../config/auth.php";
+require_once __DIR__ . "/../auth/koneksi.php";
 
 $status = $_GET["status"] ?? "";
 
@@ -29,7 +29,7 @@ $hasil = mysqli_query($koneksi, $sql);
         <li><a href="../pelanggan/pelanggan.php">Pelanggan</a></li>
         <li><a href="../bahan/bahan.php">Bahan</a></li>
         <li><a href="../sablon/sablon.php">Sablon</a></li>
-        <li><a href="order.php" class="aktif">Order</a></li>
+        <li><a href="../order/order.php" class="aktif">Order</a></li>
     </ul>
     <div class="user">
         <?= htmlspecialchars($_SESSION["nama_lengkap"] ?? ""); ?> |
