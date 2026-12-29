@@ -14,7 +14,7 @@ CREATE TABLE `users` (
 
 -- Akun default: admin / admin123
 INSERT INTO `users` (`username`, `password`, `nama_lengkap`) VALUES
-('admin', '$2y$10$Z7ER8rc3.jjFWIqs71ash./zaq1UMbW7gTdRTCz5o7nYNwr3xsKrm', 'Administrator');
+('admin', '$2y$10$MoO.XrRFSBZXRhHjnTk.xOU9/kmk92kGJmGEz2AS3YTy8U4q90sg2', 'Administrator');
 
 -- 1. Tabel pelanggan
 CREATE TABLE `pelanggan` (
@@ -24,10 +24,6 @@ CREATE TABLE `pelanggan` (
     `alamat_lengkap` TEXT NOT NULL
 ) ENGINE=InnoDB;
 
-INSERT INTO `pelanggan` (`nama_pelanggan`, `no_hp`, `alamat_lengkap`) VALUES
-('Budi Jawara', '081234567890', 'Jl. Merdeka No. 10, Purwokerto'),
-('Siti Nur Aminah', '085678901234', 'Jl. Sudirman No. 25, Cilacap'),
-('Andi Wijaya', '082198765432', 'Jl. Ahmad Yani No. 5, Banyumas');
 
 -- 2. Tabel bahan_kaos
 CREATE TABLE `bahan_kaos` (
@@ -37,11 +33,6 @@ CREATE TABLE `bahan_kaos` (
     `harga_bahan` DECIMAL(10,2) NOT NULL
 ) ENGINE=InnoDB;
 
-INSERT INTO `bahan_kaos` (`nama_bahan`, `warna`, `harga_bahan`) VALUES
-('Cotton Combed 30s', 'Hitam', 45000.00),
-('Cotton Combed 24s', 'Putih', 52000.00),
-('Cotton Combed 20s', 'Navy', 58000.00),
-('Cotton Bamboo 30s', 'Abu-abu', 65000.00);
 
 -- 3. Tabel opsi_sablon
 CREATE TABLE `opsi_sablon` (
@@ -51,11 +42,6 @@ CREATE TABLE `opsi_sablon` (
     `biaya_sablon` DECIMAL(10,2) NOT NULL
 ) ENGINE=InnoDB;
 
-INSERT INTO `opsi_sablon` (`posisi_sablon`, `ukuran_sablon`, `biaya_sablon`) VALUES
-('Dada Kiri', 'Logo (10x10 cm)', 15000.00),
-('Depan Tengah', 'A4 (21x30 cm)', 25000.00),
-('Belakang Punggung', 'A3 (30x42 cm)', 35000.00),
-('Depan + Belakang', 'A4 + A3', 50000.00);
 
 -- 4. Tabel orders
 CREATE TABLE `orders` (
@@ -88,12 +74,3 @@ CREATE TABLE `detail_order` (
         FOREIGN KEY (`id_sablon`) REFERENCES `opsi_sablon`(`id_sablon`)
         ON UPDATE CASCADE ON DELETE RESTRICT
 ) ENGINE=InnoDB;
-
--- Contoh data order
-INSERT INTO `orders` (`kode_order`, `id_pelanggan`, `tanggal_order`, `status_order`) VALUES
-('ORD-20261201-001', 1, '2026-12-01 09:30:00', 'Selesai'),
-('ORD-20261205-002', 2, '2026-12-05 14:15:00', 'Diproses');
-
-INSERT INTO `detail_order` (`id_order`, `id_bahan`, `id_sablon`, `ukuran`, `jumlah`, `file_desain`) VALUES
-(1, 1, 1, 'L', 3, 'logo_komunitas.png'),
-(2, 2, 2, 'M', 2, 'desain_event.png');
