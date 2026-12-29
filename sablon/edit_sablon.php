@@ -3,7 +3,7 @@
 <?php 
     require_once __DIR__ . "/../auth/koneksi.php";
     $id = $_GET['id'];
-    $query = "SELECT * FROM opsi_sablon WHERE id = ?";
+    $query = "SELECT * FROM opsi_sablon WHERE id_sablon = ?";
     $stmt = mysqli_prepare($koneksi, $query);
     mysqli_stmt_bind_param($stmt, "i", $id);
 
@@ -18,16 +18,31 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Opsi Sablon</title>
+    <link rel="stylesheet" href="../asset/style.css">
 </head>
 <body>
-    <h2>Edit Opsi Sablon</h2>
-    <form action="proses_edit_sablon.php" method="POST">
-        <input type="hidden" name="id" value="<?= htmlspecialchars($data['id'], ENT_QUOTES, 'UTF-8'); ?>">
+    <nav class="navbar">
+        <a href="../dashboard.php">Dashboard</a>
+        <a href="../pelanggan/pelanggan.php">Pelanggan</a>
+        <a href="../bahan/bahan.php">Bahan</a>
+        <a href="sablon.php" class="active">Sablon</a>
+        <a href="../order/order.php">Order</a>
+        <a href="../auth/logout.php">Logout</a>
+    </nav>
+
+    <main class="container">
+        <h2>Edit Opsi Sablon</h2>
+        <form action="proses_edit_sablon.php" method="POST">
+            <input type="hidden" name="id" value="<?= htmlspecialchars($data['id_sablon'], ENT_QUOTES, 'UTF-8'); ?>">
+
         <label for="posisi_sablon">Posisi Sablon:</label>
         <input type="text" id="posisi_sablon" name="posisi_sablon" value="<?= htmlspecialchars($data['posisi_sablon'], ENT_QUOTES, 'UTF-8'); ?>" required><br><br>
 
-        <label for="harga_sablon">Harga Sablon:</label>
-        <input type="number" id="harga_sablon" name="harga_sablon" value="<?= htmlspecialchars($data['harga_sablon'], ENT_QUOTES, 'UTF-8'); ?>" required><br><br>
+        <label for="ukuran_sablon">Ukuran Sablon:</label>
+        <input type="text" id="ukuran_sablon" name="ukuran_sablon" value="<?= htmlspecialchars($data['ukuran_sablon'], ENT_QUOTES, 'UTF-8'); ?>" required><br><br>
+
+        <label for="biaya_sablon">Biaya Sablon:</label>
+        <input type="number" id="biaya_sablon" name="biaya_sablon" value="<?= htmlspecialchars($data['biaya_sablon'], ENT_QUOTES, 'UTF-8'); ?>" required><br><br>
 
         <input type="submit" value="Update">
     </form>
