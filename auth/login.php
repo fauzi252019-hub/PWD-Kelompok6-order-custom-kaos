@@ -1,6 +1,8 @@
 <?php
 session_start();
 
+//Tampilan halaman login
+
 // Kalau sudah login, langsung ke dashboard
 if (isset($_SESSION["user_id"])) {
     header("Location: ../docs/dashboard.php");
