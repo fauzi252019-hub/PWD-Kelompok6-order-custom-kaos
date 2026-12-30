@@ -1,26 +1,45 @@
+<?php
 //ocid
+require_once __DIR__ . "/../auth/koneksi.php";
 
-<?php 
-    require_once __DIR__ . "/../auth/koneksi.php";
+$error = '';
+$posisi_sablon = '';
+$harga_sablon = '';
 
-    if ($_SERVER["REQUEST_METHOD"] == "POST") {
-        $posisi_sablon = $_POST['posisi_sablon'];
-        $harga_sablon = $_POST['harga_sablon'];
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
+    $posisi_sablon = trim($_POST['posisi_sablon'] ?? '');
+    $harga_raw = str_replace(',', '.', trim($_POST['harga_sablon'] ?? ''));
 
-        $query = "INSERT INTO sablon (posisi_sablon, harga_sablon) VALUES (?, ?)";
-        $stmt = mysqli_prepare($koneksi, $query);
-        mysqli_stmt_bind_param($stmt, "sd", $posisi_sablon, $harga_sablon);
-
-        if (mysqli_stmt_execute($stmt)) {
-            header("Location: sablon.php");
-            exit();
+    if ($posisi_sablon === '' || $harga_raw === '' || !is_numeric($harga_raw)) {
+        $error = "Posisi sablon dan harga sablon wajib diisi dengan benar.";
+    } else {
+        $harga_sablon = (float) $harga_raw;
+        if ($harga_sablon <= 0) {
+            $error = "Harga sablon harus lebih dari 0.";
         } else {
-            echo "Error inserting record: " . mysqli_error($koneksi);
+            $query = "INSERT INTO opsi_sablon (posisi_sablon, biaya_sablon) VALUES (?, ?)";
+            $stmt = mysqli_prepare($koneksi, $query);
+
+            if ($stmt) {
+                mysqli_stmt_bind_param($stmt, "sd", $posisi_sablon, $harga_sablon);
+
+                if (mysqli_stmt_execute($stmt)) {
+                    mysqli_stmt_close($stmt);
+                    header("Location: sablon.php?status=created");
+                    exit();
+                }
+
+                $error = "Gagal menyimpan data: " . mysqli_stmt_error($stmt);
+                mysqli_stmt_close($stmt);
+            } else {
+                $error = "Gagal menyiapkan query: " . mysqli_error($koneksi);
+            }
         }
     }
+}
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">

@@ -1,22 +1,21 @@
 <?php
-require_once __DIR__ . '/../auth/koneksi.php';
+    require_once __DIR__ . '/../auth/koneksi.php';
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
-}
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
 
-$query = mysqli_query(
-    $koneksi,
-    "SELECT id_bahan, nama_bahan, warna, harga_bahan FROM bahan_kaos ORDER BY id_bahan DESC"
-);
+    $query = mysqli_query(
+        $koneksi,
+        "SELECT id_bahan, nama_bahan, warna, harga_bahan FROM bahan_kaos ORDER BY id_bahan DESC"
+    );
 
-if (!$query) {
-    die("Query gagal: " . mysqli_error($koneksi));
-}
+    if (!$query) {
+        die("Query gagal: " . mysqli_error($koneksi));
+    }
 
-$role = $_SESSION['role'] ?? 'admin';
-$status = $_GET['status'] ?? '';
-$currentPage = basename($_SERVER['PHP_SELF']);
+    $role = $_SESSION['role'] ?? 'admin';
+    $status = $_GET['status'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -24,13 +23,13 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Bahan Kaos</title>
-    <link rel="stylesheet" href="../asset/style.css">
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
     <nav class="navbar">
         <a href="../dashboard.php">Dashboard</a>
         <a href="../pelanggan/pelanggan.php">Pelanggan</a>
-        <a href="bahan.php" class="<?= $currentPage === 'bahan.php' ? 'active' : ''; ?>">Bahan</a>
+        <a href="bahan.php" class="active">Bahan</a>
         <a href="../sablon/sablon.php">Sablon</a>
         <a href="../order/order.php">Order</a>
         <a href="../auth/logout.php">Logout</a>

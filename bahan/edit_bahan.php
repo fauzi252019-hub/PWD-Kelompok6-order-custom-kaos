@@ -20,7 +20,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Edit Bahan Sablon</title>
-    <link rel="stylesheet" href="../asset/style.css">
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
     <nav class="navbar">
@@ -36,24 +36,24 @@
         <h2>Edit Bahan Sablon</h2>
 
         <form action="proses_edit_bahan.php" method="POST">
-            <input type="hidden" name="id" value="<?= htmlspecialchars((string) ($data['id_bahan'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>">
+            <input type="hidden" name="id" value="<?= htmlspecialchars((string) ($data['id_bahan'] ?? '')); ?>">
 
             <div class="form-group">
                 <label for="nama_bahan">Nama Bahan:</label>
                 <input type="text", id="nama_bahan", name="nama_bahan"
-                    value="<?= htmlspecialchars((string) ($data['nama_bahan'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" required>
+                    value="<?= htmlspecialchars((string) ($data['nama_bahan'] ?? '')); ?>" required>
             </div>
 
             <div class="form-group">
                 <label for="warna">Warna Bahan:</label>
                 <input type="text", id="warna", name="warna"
-                    value="<?= htmlspecialchars((string) ($data['warna'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>" required >
+                    value="<?= htmlspecialchars((string) ($data['warna'] ?? '')); ?>" required >
             </div>
 
             <div class="form-group">
                 <label for="harga_bahan">Harga Bahan:</label>
                 <input type="number", id="harga_bahan", name="harga_bahan"
-                    value="<?= htmlspecialchars(str_replace(',', '.', (string) ($data['harga_bahan'] ?? '')), ENT_QUOTES, 'UTF-8'); ?>" required>
+                    value="<?= htmlspecialchars(str_replace(',', '.', (string) ($data['harga_bahan'] ?? ''))); ?>" required>
             </div>
 
             <div class="form-actions">

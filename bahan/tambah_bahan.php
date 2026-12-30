@@ -3,28 +3,43 @@
 
     if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $nama_bahan = $_POST['nama_bahan'];
-        $warna_bahan = $_POST['warna'];
+        $warna = $_POST['warna'];
         $harga_bahan = $_POST['harga_bahan'];
 
         $query = "INSERT INTO bahan_kaos (nama_bahan, warna_bahan, harga_bahan) VALUES (?, ?, ?)";
         $stmt = mysqli_prepare($koneksi, $query);
-        mysqli_stmt_bind_param($stmt, "ssd", $nama_bahan, $warna_bahan, $harga_bahan);
+        mysqli_stmt_bind_param($stmt, "ssd", $nama_bahan, $warna, $harga_bahan);
 
-        if (mysqli_stmt_execute($stmt)) {
-            header("Location: bahan.php");
-            exit();
+        if ($nama_bahan === '' || $warna === '' || $harga_bahan <= 0) {
+            $error = "Nama bahan, warna, dan harga bahan wajib diisi dengan benar.";
         } else {
-            echo "Error inserting record: " . mysqli_error($koneksi);
+            $query = "INSERT INTO bahan_kaos (nama_bahan, warna, harga_bahan) VALUES (?, ?, ?)";
+            $stmt = mysqli_prepare($koneksi, $query);
+
+            if ($stmt) {
+                mysqli_stmt_bind_param($stmt, "ssd", $nama_bahan, $warna, $harga_bahan);
+
+                if (mysqli_stmt_execute($stmt)) {
+                    mysqli_stmt_close($stmt);
+                    header("Location: bahan.php?status=created");
+                    exit();
+                }
+
+                $error = "Gagal menyimpan data: " . mysqli_stmt_error($stmt);
+                mysqli_stmt_close($stmt);
+            } else {
+                $error = "Gagal menyiapkan query: " . mysqli_error($koneksi);
+            }
         }
     }
 ?>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Bahan Sablon</title>
-    <link rel="stylesheet" href="../asset/style.css">
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
     <nav class="navbar">
