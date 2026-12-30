@@ -1,11 +1,21 @@
 <?php
-require_once __DIR__ . '/../auth/koneksi.php';
+    require_once __DIR__ . '/../auth/koneksi.php';
 
-$sql = "SELECT id_bahan, nama_bahan, warna, harga_bahan FROM bahan_kaos ORDER BY id_bahan DESC";
-$hasil = mysqli_query($koneksi, $sql);
-$role = $_SESSION['role'] ?? 'admin';
-$status = $_GET['status'] ?? '';
-$currentPage = basename($_SERVER['PHP_SELF']);
+    if (session_status() === PHP_SESSION_NONE) {
+        session_start();
+    }
+
+    $query = mysqli_query(
+        $koneksi,
+        "SELECT id_bahan, nama_bahan, warna, harga_bahan FROM bahan_kaos ORDER BY id_bahan DESC"
+    );
+
+    if (!$query) {
+        die("Query gagal: " . mysqli_error($koneksi));
+    }
+
+    $role = $_SESSION['role'] ?? 'admin';
+    $status = $_GET['status'] ?? '';
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -13,13 +23,13 @@ $currentPage = basename($_SERVER['PHP_SELF']);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Bahan Kaos</title>
-    <link rel="stylesheet" href="../asset/style.css">
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
     <nav class="navbar">
         <a href="../dashboard.php">Dashboard</a>
         <a href="../pelanggan/pelanggan.php">Pelanggan</a>
-        <a href="bahan.php" class="<?= $currentPage === 'bahan.php' ? 'active' : ''; ?>">Bahan</a>
+        <a href="bahan.php" class="active">Bahan</a>
         <a href="../sablon/sablon.php">Sablon</a>
         <a href="../order/order.php">Order</a>
         <a href="../auth/logout.php">Logout</a>
@@ -54,16 +64,16 @@ $currentPage = basename($_SERVER['PHP_SELF']);
                 </tr>
                 </thead>
                 <tbody>
-                <?php $no = 1; while ($row = mysqli_fetch_assoc($hasil)): ?>
+                <?php $no = 1; while ($row = mysqli_fetch_assoc($query)): ?>
                 <tr>
                     <td><?= $no++; ?></td>
-                    <td><?= htmlspecialchars($row['nama_bahan'], ENT_QUOTES, 'UTF-8'); ?></td>
-                    <td><?= htmlspecialchars($row['warna'], ENT_QUOTES, 'UTF-8'); ?></td>
-                    <td>Rp <?= number_format((float)$row['harga_bahan'], 0, ',', '.'); ?></td>
+                    <td><?= htmlspecialchars((string) ($row['nama_bahan'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td><?= htmlspecialchars((string) ($row['warna'] ?? ''), ENT_QUOTES, 'UTF-8'); ?></td>
+                    <td>Rp <?= number_format((float) ($row['harga_bahan'] ?? 0), 0, ',', '.'); ?></td>
                     <td>
                     <?php if ($role === 'admin'): ?>
-                        <a href="edit_bahan.php?id=<?= (int)$row['id_bahan']; ?>" class="btn btn-edit btn-sm">Edit</a>
-                        <a href="hapus_bahan.php?id=<?= (int)$row['id_bahan']; ?>" class="btn btn-hapus btn-sm" onclick="return confirm('Yakin hapus bahan ini?')">Hapus</a>
+                        <a href="edit_bahan.php?id=<?= (int) $row['id_bahan']; ?>" class="btn btn-edit btn-sm">Edit</a>
+                        <a href="hapus_bahan.php?id=<?= (int) $row['id_bahan']; ?>" class="btn btn-hapus btn-sm" onclick="return confirm('Yakin hapus bahan ini?')">Hapus</a>
                     <?php else: ?>
                         <span class="badge">Lihat saja</span>
                     <?php endif; ?>

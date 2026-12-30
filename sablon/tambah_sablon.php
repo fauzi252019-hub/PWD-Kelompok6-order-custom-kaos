@@ -43,7 +43,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tambah Opsi Sablon</title>
+    <title>Opsi Sablon</title>
     <link rel="stylesheet" href="../asset/style.css">
 </head>
 <body>
@@ -55,45 +55,21 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         <a href="../order/order.php">Order</a>
         <a href="../auth/logout.php">Logout</a>
     </nav>
-
     <main class="container">
         <h2>Tambah Opsi Sablon</h2>
-
-        <?php if ($error !== ''): ?>
-            <div class="alert alert-danger"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
-        <?php endif; ?>
-
         <form action="tambah_sablon.php" method="POST">
             <div class="form-group">
                 <label for="posisi_sablon">Posisi Sablon:</label>
-                <input
-                    type="text"
-                    id="posisi_sablon"
-                    name="posisi_sablon"
-                    value="<?= htmlspecialchars($posisi_sablon, ENT_QUOTES, 'UTF-8'); ?>"
-                    placeholder="Contoh: Depan Dada / Belakang A3"
-                    required
-                >
+                <input type="text" id="posisi_sablon" name="posisi_sablon" required><br><br>
             </div>
-
             <div class="form-group">
-                <label for="harga_sablon">Harga Sablon (Rp):</label>
-                <input
-                    type="number"
-                    id="harga_sablon"
-                    name="harga_sablon"
-                    min="0"
-                    step="500"
-                    value="<?= $harga_sablon !== '' ? htmlspecialchars((string) $harga_sablon, ENT_QUOTES, 'UTF-8') : ''; ?>"
-                    placeholder="Contoh: 25000"
-                    required
-                >
+                <label for="ukuran_sablon">Ukuran Sablon:</label>
+                <input type="text" id="ukuran_sablon" name="ukuran_sablon" required><br><br>
+            <div class="form-group">
+                <label for="harga_sablon">Harga Sablon:</label>
+                <input type="number" id="harga_sablon" name="harga_sablon" step="0.01" required><br><br>
             </div>
-
-            <div class="form-actions">
-                <button type="submit" class="btn btn-tambah">Simpan Sablon</button>
-                <a href="sablon.php" class="btn btn-secondary">Kembali</a>
-            </div>
+            <input type="submit" value="Tambah">
         </form>
     </main>
 </body>

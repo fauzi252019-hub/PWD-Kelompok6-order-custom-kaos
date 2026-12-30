@@ -1,4 +1,3 @@
-//ocid
 <?php 
     require_once __DIR__ . "/../auth/koneksi.php";
     $id = $_GET['id'];

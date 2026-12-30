@@ -1,16 +1,14 @@
-//ocid
 <?php 
     require_once __DIR__ . "/../auth/koneksi.php";
 
-    $error = '';
-    $nama_bahan = '';
-    $warna = '';
-    $harga_bahan = '';
+    if ($_SERVER["REQUEST_METHOD"] == "POST") {
+        $nama_bahan = $_POST['nama_bahan'];
+        $warna = $_POST['warna'];
+        $harga_bahan = $_POST['harga_bahan'];
 
-    if ($_SERVER["REQUEST_METHOD"] === "POST") {
-        $nama_bahan = trim($_POST['nama_bahan'] ?? '');
-        $warna = trim($_POST['warna'] ?? '');
-        $harga_bahan = (float) ($_POST['harga_bahan'] ?? 0);
+        $query = "INSERT INTO bahan_kaos (nama_bahan, warna_bahan, harga_bahan) VALUES (?, ?, ?)";
+        $stmt = mysqli_prepare($koneksi, $query);
+        mysqli_stmt_bind_param($stmt, "ssd", $nama_bahan, $warna, $harga_bahan);
 
         if ($nama_bahan === '' || $warna === '' || $harga_bahan <= 0) {
             $error = "Nama bahan, warna, dan harga bahan wajib diisi dengan benar.";
@@ -41,7 +39,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Bahan Sablon</title>
-    <link rel="stylesheet" href="../asset/style.css">
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
     <nav class="navbar">
@@ -56,53 +54,24 @@
     <main class="container">
         <h2>Tambah Bahan Sablon</h2>
 
-        <?php if ($error !== ''): ?>
-            <div class="alert alert-danger"><?= htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></div>
-        <?php endif; ?>
+        <form action="proses_tambah_bahan.php" method="POST">
+            <input type="hidden" name="id" value="<?= htmlspecialchars((string) ($data['id_bahan'] ?? ''), ENT_QUOTES, 'UTF-8'); ?>">
 
-        <form action="tambah_bahan.php" method="POST">
             <div class="form-group">
                 <label for="nama_bahan">Nama Bahan:</label>
-                <input
-                    type="text"
-                    id="nama_bahan"
-                    name="nama_bahan"
-                    value="<?= htmlspecialchars($nama_bahan, ENT_QUOTES, 'UTF-8'); ?>"
-                    placeholder="Contoh: Cotton Combed 30s"
-                    required
-                >
+                <input type="text" id="nama_bahan" name="nama_bahan" required><br><br>
             </div>
 
             <div class="form-group">
-                <label for="warna">Warna:</label>
-                <input
-                    type="text"
-                    id="warna"
-                    name="warna"
-                    value="<?= htmlspecialchars($warna, ENT_QUOTES, 'UTF-8'); ?>"
-                    placeholder="Contoh: Dusty Blue"
-                    required
-                >
-            </div>
+                <label for="warna">Warna Bahan:</label>
+                <input type="text" id="warna" name="warna" required><br><br>
 
             <div class="form-group">
-                <label for="harga_bahan">Harga Bahan (Rp):</label>
-                <input
-                    type="number"
-                    id="harga_bahan"
-                    name="harga_bahan"
-                    min="0"
-                    step="500"
-                    value="<?= $harga_bahan !== '' ? htmlspecialchars((string) $harga_bahan, ENT_QUOTES, 'UTF-8') : ''; ?>"
-                    placeholder="Contoh: 45000"
-                    required
-                >
+                <label for="harga_bahan">Harga Bahan:</label>
+                <input type="number" id="harga_bahan" name="harga_bahan" required><br><br>
             </div>
 
-            <div class="form-actions">
-                <button type="submit" class="btn btn-tambah">Simpan Bahan</button>
-                <a href="bahan.php" class="btn btn-secondary">Kembali</a>
-            </div>
+            <input type="submit" value="Tambah">
         </form>
     </main>
 </body>
