@@ -1,6 +1,6 @@
 <?php
 session_start();
-require_once "../admin dan koneksi/koneksi.php";
+require_once "koneksi.php";
 
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: login.php");

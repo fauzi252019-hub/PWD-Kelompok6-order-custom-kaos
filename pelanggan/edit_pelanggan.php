@@ -1,6 +1,6 @@
 <?php
 include "../config/auth.php";
-require_once "../admin dan koneksi/koneksi.php";
+require_once "../auth/koneksi.php";
 
 $errors = array();
 
