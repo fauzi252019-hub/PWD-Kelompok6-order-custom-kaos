@@ -1,6 +1,6 @@
 <?php
 include "../config/auth.php";
-require_once "../admin dan koneksi/koneksi.php";
+require_once "../auth/koneksi.php";
 
 $status = isset($_GET["status"]) ? $_GET["status"] : "";
 $cari   = isset($_GET["cari"]) ? trim($_GET["cari"]) : "";

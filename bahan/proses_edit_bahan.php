@@ -1,17 +1,16 @@
 <?php
-// proses_edit_bahan.php - Memvalidasi data form bahan dan menyimpannya dengan UPDATE
+include "../config/auth.php";
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: bahan.php");
-    exit;
+    exit();
 }
 
-// 1. Ambil data dari form edit_bahan.php
-$id_bahan = isset($_POST["id"]) ? (int) $_POST["id"] : (isset($_POST["id_bahan"]) ? (int) $_POST["id_bahan"] : 0);
-$nama_bahan = isset($_POST["nama_bahan"]) ? trim($_POST["nama_bahan"]) : "";
-$warna_bahan = isset($_POST["warna"]) ? trim($_POST["warna"]) : "";
-$harga_raw = isset($_POST["harga_bahan"]) ? str_replace(",", ".", trim($_POST["harga_bahan"])) : "";
+$id_bahan    = isset($_POST["id_bahan"]) ? (int)$_POST["id_bahan"] : 0;
+$nama_bahan  = trim($_POST["nama_bahan"] ?? "");
+$warna       = trim($_POST["warna"] ?? "");
+$harga_bahan = trim($_POST["harga_bahan"] ?? "");
 
-// 2. Validasi sisi server
 $errors = [];
 
 if ($id_bahan <= 0) {
@@ -19,48 +18,43 @@ if ($id_bahan <= 0) {
 }
 
 if ($nama_bahan === "") {
-    $errors[] = "Nama bahan tidak boleh kosong.";
-} elseif (mb_strlen($nama_bahan) > 100) {
-    $errors[] = "Nama bahan maksimal 100 karakter.";
+    $errors[] = "Nama bahan wajib diisi.";
+} elseif (strlen($nama_bahan) > 60) {
+    $errors[] = "Nama bahan maksimal 60 karakter.";
 }
 
-if ($harga_raw === "" || !is_numeric($harga_raw)) {
-    $errors[] = "Harga bahan harus berupa angka yang valid.";
-} else {
-    $harga_bahan = (float) $harga_raw;
-    if ($harga_bahan <= 0) {
-        $errors[] = "Harga bahan harus lebih dari 0.";
-    }
+if ($warna === "") {
+    $errors[] = "Warna bahan wajib diisi.";
+} elseif (strlen($warna) > 30) {
+    $errors[] = "Warna bahan maksimal 30 karakter.";
 }
 
-// 3. Update ke database jika valid
-$berhasil = false;
+if ($harga_bahan === "" || !is_numeric($harga_bahan) || (float)$harga_bahan < 0) {
+    $errors[] = "Harga bahan harus berupa angka valid (>= 0).";
+}
+
 $pesan_db = "";
 
 if (empty($errors)) {
     require_once __DIR__ . "/../auth/koneksi.php";
 
+    $harga_float = (float)$harga_bahan;
     $sql = "UPDATE bahan_kaos SET nama_bahan = ?, warna = ?, harga_bahan = ? WHERE id_bahan = ?";
     $stmt = mysqli_prepare($koneksi, $sql);
 
     if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "ssdi", $nama_bahan, $warna_bahan, $harga_bahan, $id_bahan);
+        mysqli_stmt_bind_param($stmt, "ssdi", $nama_bahan, $warna, $harga_float, $id_bahan);
 
         if (mysqli_stmt_execute($stmt)) {
-            $berhasil = true;
+            mysqli_stmt_close($stmt);
+            header("Location: bahan.php?status=updated");
+            exit();
         } else {
             $pesan_db = mysqli_stmt_error($stmt);
+            mysqli_stmt_close($stmt);
         }
-        mysqli_stmt_close($stmt);
     } else {
         $pesan_db = mysqli_error($koneksi);
-    }
-
-    mysqli_close($koneksi);
-
-    if ($berhasil) {
-        header("Location: bahan.php?status=updated");
-        exit;
     }
 }
 ?>
@@ -69,29 +63,27 @@ if (empty($errors)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hasil Update Bahan Kaos</title>
-    <link rel="stylesheet" href="../asset/style.css">
+    <title>Gagal Memperbarui Bahan - Kaos Custom</title>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-    <main class="container">
+    <div class="container">
         <?php if (!empty($errors)): ?>
             <h1>Data Tidak Valid</h1>
-            <div class="alert alert-danger">Data belum dapat diperbarui. Perbaiki kesalahan berikut:</div>
-            <ul>
-                <?php foreach ($errors as $pesan): ?>
-                    <li><?= htmlspecialchars($pesan, ENT_QUOTES, "UTF-8"); ?></li>
-                <?php endforeach; ?>
-            </ul>
+            <div class="alert alert-danger">
+                <ul>
+                    <?php foreach ($errors as $pesan): ?>
+                        <li><?= htmlspecialchars($pesan, ENT_QUOTES, 'UTF-8'); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
         <?php else: ?>
             <h1>Data Gagal Diperbarui</h1>
-            <div class="alert alert-danger">Terjadi kesalahan saat memperbarui data ke database.</div>
-            <p>Pesan dari MySQL: <?= htmlspecialchars($pesan_db, ENT_QUOTES, "UTF-8"); ?></p>
+            <div class="alert alert-danger">
+                Terjadi kesalahan saat memperbarui data: <?= htmlspecialchars($pesan_db, ENT_QUOTES, 'UTF-8'); ?>
+            </div>
         <?php endif; ?>
-
-        <div class="form-actions">
-            <a href="edit_bahan.php?id=<?= $id_bahan; ?>" class="btn btn-primary">Kembali ke Form Edit</a>
-            <a href="bahan.php" class="btn btn-secondary">Daftar Bahan</a>
-        </div>
-    </main>
+        <a class="btn btn-secondary" href="javascript:history.back()">Kembali</a>
+    </div>
 </body>
 </html>

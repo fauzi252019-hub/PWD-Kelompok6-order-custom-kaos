@@ -1,19 +1,16 @@
 <?php
-// proses_edit_sablon.php - Validasi dan UPDATE data opsi_sablon
+include "../config/auth.php";
+
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Location: sablon.php");
-    exit;
+    exit();
 }
 
-// 1. Ambil data dari edit_sablon.php
-$id_sablon = isset($_POST["id"]) ? (int) $_POST["id"] : (isset($_POST["id_sablon"]) ? (int) $_POST["id_sablon"] : 0);
-$posisi_sablon = isset($_POST["posisi_sablon"]) ? trim($_POST["posisi_sablon"]) : "";
-$ukuran_sablon = isset($_POST["ukuran_sablon"]) ? trim($_POST["ukuran_sablon"]) : "";
-$biaya_raw = isset($_POST["biaya_sablon"])
-    ? str_replace(",", ".", trim($_POST["biaya_sablon"]))
-    : (isset($_POST["harga_sablon"]) ? str_replace(",", ".", trim($_POST["harga_sablon"])) : "");
+$id_sablon     = isset($_POST["id_sablon"]) ? (int)$_POST["id_sablon"] : 0;
+$posisi_sablon = trim($_POST["posisi_sablon"] ?? "");
+$ukuran_sablon = trim($_POST["ukuran_sablon"] ?? "");
+$biaya_sablon  = trim($_POST["biaya_sablon"] ?? "");
 
-// 2. Validasi sisi server
 $errors = [];
 
 if ($id_sablon <= 0) {
@@ -21,54 +18,43 @@ if ($id_sablon <= 0) {
 }
 
 if ($posisi_sablon === "") {
-    $errors[] = "Posisi sablon tidak boleh kosong.";
-} elseif (mb_strlen($posisi_sablon) > 100) {
-    $errors[] = "Posisi sablon maksimal 100 karakter.";
+    $errors[] = "Posisi sablon wajib diisi.";
+} elseif (strlen($posisi_sablon) > 80) {
+    $errors[] = "Posisi sablon maksimal 80 karakter.";
 }
 
 if ($ukuran_sablon === "") {
-    $errors[] = "Ukuran sablon tidak boleh kosong.";
-} elseif (mb_strlen($ukuran_sablon) > 50) {
-    $errors[] = "Ukuran sablon maksimal 50 karakter.";
+    $errors[] = "Ukuran sablon wajib diisi.";
+} elseif (strlen($ukuran_sablon) > 40) {
+    $errors[] = "Ukuran sablon maksimal 40 karakter.";
 }
 
-if ($biaya_raw === "" || !is_numeric($biaya_raw)) {
-    $errors[] = "Biaya sablon harus berupa angka yang valid.";
-} else {
-    $biaya_sablon = (float) $biaya_raw;
-    if ($biaya_sablon <= 0) {
-        $errors[] = "Biaya sablon harus lebih dari 0.";
-    }
+if ($biaya_sablon === "" || !is_numeric($biaya_sablon) || (float)$biaya_sablon < 0) {
+    $errors[] = "Biaya sablon harus berupa angka valid (>= 0).";
 }
 
-// 3. Update ke database jika valid
-$berhasil = false;
 $pesan_db = "";
 
 if (empty($errors)) {
     require_once __DIR__ . "/../auth/koneksi.php";
 
+    $biaya_float = (float)$biaya_sablon;
     $sql = "UPDATE opsi_sablon SET posisi_sablon = ?, ukuran_sablon = ?, biaya_sablon = ? WHERE id_sablon = ?";
     $stmt = mysqli_prepare($koneksi, $sql);
 
     if ($stmt) {
-        mysqli_stmt_bind_param($stmt, "ssdi", $posisi_sablon, $ukuran_sablon, $biaya_sablon, $id_sablon);
+        mysqli_stmt_bind_param($stmt, "ssdi", $posisi_sablon, $ukuran_sablon, $biaya_float, $id_sablon);
 
         if (mysqli_stmt_execute($stmt)) {
-            $berhasil = true;
+            mysqli_stmt_close($stmt);
+            header("Location: sablon.php?status=updated");
+            exit();
         } else {
             $pesan_db = mysqli_stmt_error($stmt);
+            mysqli_stmt_close($stmt);
         }
-        mysqli_stmt_close($stmt);
     } else {
         $pesan_db = mysqli_error($koneksi);
-    }
-
-    mysqli_close($koneksi);
-
-    if ($berhasil) {
-        header("Location: sablon.php?status=updated");
-        exit;
     }
 }
 ?>
@@ -77,29 +63,27 @@ if (empty($errors)) {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hasil Update Opsi Sablon</title>
-    <link rel="stylesheet" href="../asset/style.css">
+    <title>Gagal Memperbarui Opsi Sablon - Kaos Custom</title>
+    <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-    <main class="container">
+    <div class="container">
         <?php if (!empty($errors)): ?>
             <h1>Data Tidak Valid</h1>
-            <div class="alert alert-danger">Data belum dapat diperbarui. Perbaiki kesalahan berikut:</div>
-            <ul>
-                <?php foreach ($errors as $pesan): ?>
-                    <li><?= htmlspecialchars($pesan, ENT_QUOTES, "UTF-8"); ?></li>
-                <?php endforeach; ?>
-            </ul>
+            <div class="alert alert-danger">
+                <ul>
+                    <?php foreach ($errors as $pesan): ?>
+                        <li><?= htmlspecialchars($pesan, ENT_QUOTES, 'UTF-8'); ?></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
         <?php else: ?>
             <h1>Data Gagal Diperbarui</h1>
-            <div class="alert alert-danger">Terjadi kesalahan saat memperbarui data ke database.</div>
-            <p>Pesan dari MySQL: <?= htmlspecialchars($pesan_db, ENT_QUOTES, "UTF-8"); ?></p>
+            <div class="alert alert-danger">
+                Terjadi kesalahan saat memperbarui data: <?= htmlspecialchars($pesan_db, ENT_QUOTES, 'UTF-8'); ?>
+            </div>
         <?php endif; ?>
-
-        <div class="form-actions">
-            <a href="edit_sablon.php?id=<?= $id_sablon; ?>" class="btn btn-primary">Kembali ke Form Edit</a>
-            <a href="sablon.php" class="btn btn-secondary">Daftar Sablon</a>
-        </div>
-    </main>
+        <a class="btn btn-secondary" href="javascript:history.back()">Kembali</a>
+    </div>
 </body>
 </html>
